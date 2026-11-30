@@ -4,8 +4,8 @@
   "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
   "enabled": true,
   "source_repo": "Free-TV/IPTV",
-  "stars": 22344,
-  "pushed": "2026-11-27",
+  "stars": 22362,
+  "pushed": "2026-11-29",
   "entries": 2190
  },
  {
@@ -13,17 +13,17 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 10863,
+  "stars": 10886,
   "pushed": "2026-11-29",
-  "entries": 340
+  "entries": 343
  },
  {
   "name": "gh-iptv-IPTVoverseasm3u",
   "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
   "enabled": true,
   "source_repo": "akiralereal/iptv",
-  "stars": 2839,
-  "pushed": "2026-11-28",
+  "stars": 2881,
+  "pushed": "2026-11-29",
   "entries": 42
  },
  {
@@ -41,7 +41,7 @@
   "enabled": true,
   "source_repo": "hujingguang/ChinaIPTV",
   "stars": 2166,
-  "pushed": "2026-11-29",
+  "pushed": "2026-11-30",
   "entries": 60
  },
  {
@@ -49,18 +49,18 @@
   "url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365.m3u",
   "enabled": true,
   "source_repo": "kimwang1978/collect-txt",
-  "stars": 1981,
-  "pushed": "2026-11-28",
-  "entries": 21936
+  "stars": 1984,
+  "pushed": "2026-11-29",
+  "entries": 21950
  },
  {
   "name": "gh-iptv-sources-cn_allm3u8",
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1081,
-  "pushed": "2026-11-28",
-  "entries": 344
+  "stars": 1084,
+  "pushed": "2026-11-29",
+  "entries": 368
  },
  {
   "name": "gh-bj-unicom-iptv-bjunicomiptvm3u",
