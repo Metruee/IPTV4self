@@ -4,7 +4,7 @@
   "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
   "enabled": true,
   "source_repo": "Free-TV/IPTV",
-  "stars": 22389,
+  "stars": 22421,
   "pushed": "2026-11-29",
   "entries": 2190
  },
@@ -13,17 +13,17 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 10917,
-  "pushed": "2026-12-01",
-  "entries": 326
+  "stars": 10955,
+  "pushed": "2026-12-02",
+  "entries": 333
  },
  {
   "name": "gh-iptv-IPTVoverseasm3u",
   "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
   "enabled": true,
   "source_repo": "akiralereal/iptv",
-  "stars": 2961,
-  "pushed": "2026-11-29",
+  "stars": 3008,
+  "pushed": "2026-12-02",
   "entries": 42
  },
  {
@@ -31,7 +31,7 @@
   "url": "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Mobile-Multicast.m3u",
   "enabled": true,
   "source_repo": "qwerttvv/Beijing-IPTV",
-  "stars": 2324,
+  "stars": 2326,
   "pushed": "2026-11-21",
   "entries": 166
  },
@@ -40,8 +40,8 @@
   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8",
   "enabled": true,
   "source_repo": "hujingguang/ChinaIPTV",
-  "stars": 2170,
-  "pushed": "2026-12-01",
+  "stars": 2169,
+  "pushed": "2026-12-02",
   "entries": 60
  },
  {
@@ -49,18 +49,18 @@
   "url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365.m3u",
   "enabled": true,
   "source_repo": "kimwang1978/collect-txt",
-  "stars": 1984,
-  "pushed": "2026-11-30",
-  "entries": 21906
+  "stars": 1986,
+  "pushed": "2026-12-01",
+  "entries": 22055
  },
  {
   "name": "gh-iptv-sources-cn_allm3u8",
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1097,
-  "pushed": "2026-11-29",
-  "entries": 368
+  "stars": 1104,
+  "pushed": "2026-12-01",
+  "entries": 404
  },
  {
   "name": "gh-bj-unicom-iptv-bjunicomiptvm3u",
