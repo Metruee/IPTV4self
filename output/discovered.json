@@ -4,8 +4,8 @@
   "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
   "enabled": true,
   "source_repo": "Free-TV/IPTV",
-  "stars": 22492,
-  "pushed": "2026-12-06",
+  "stars": 22511,
+  "pushed": "2026-12-07",
   "entries": 2190
  },
  {
@@ -13,17 +13,17 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 11079,
-  "pushed": "2026-12-05",
-  "entries": 337
+  "stars": 11103,
+  "pushed": "2026-12-06",
+  "entries": 333
  },
  {
   "name": "gh-iptv-IPTVoverseasm3u",
   "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
   "enabled": true,
   "source_repo": "akiralereal/iptv",
-  "stars": 3127,
-  "pushed": "2026-12-05",
+  "stars": 3160,
+  "pushed": "2026-12-06",
   "entries": 42
  },
  {
@@ -40,8 +40,8 @@
   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8",
   "enabled": true,
   "source_repo": "hujingguang/ChinaIPTV",
-  "stars": 2172,
-  "pushed": "2026-12-06",
+  "stars": 2174,
+  "pushed": "2026-12-07",
   "entries": 60
  },
  {
@@ -49,25 +49,25 @@
   "url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365.m3u",
   "enabled": true,
   "source_repo": "kimwang1978/collect-txt",
-  "stars": 1987,
-  "pushed": "2026-12-05",
-  "entries": 21992
+  "stars": 1988,
+  "pushed": "2026-12-06",
+  "entries": 23177
  },
  {
   "name": "gh-iptv-sources-cn_allm3u8",
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1122,
-  "pushed": "2026-12-05",
-  "entries": 364
+  "stars": 1129,
+  "pushed": "2026-12-06",
+  "entries": 386
  },
  {
   "name": "gh-bj-unicom-iptv-bjunicomiptvm3u",
   "url": "https://raw.githubusercontent.com/wuwentao/bj-unicom-iptv/main/bj-unicom-iptv.m3u",
   "enabled": true,
   "source_repo": "wuwentao/bj-unicom-iptv",
-  "stars": 724,
+  "stars": 723,
   "pushed": "2026-11-18",
   "entries": 168
  }
