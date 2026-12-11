@@ -4,8 +4,8 @@
   "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
   "enabled": true,
   "source_repo": "Free-TV/IPTV",
-  "stars": 22575,
-  "pushed": "2026-12-10",
+  "stars": 22599,
+  "pushed": "2026-12-11",
   "entries": 2190
  },
  {
@@ -13,16 +13,16 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 11166,
-  "pushed": "2026-12-10",
-  "entries": 335
+  "stars": 11218,
+  "pushed": "2026-12-11",
+  "entries": 358
  },
  {
   "name": "gh-iptv-IPTVoverseasm3u",
   "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
   "enabled": true,
   "source_repo": "akiralereal/iptv",
-  "stars": 3252,
+  "stars": 3272,
   "pushed": "2026-12-08",
   "entries": 42
  },
@@ -31,7 +31,7 @@
   "url": "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Mobile-Multicast.m3u",
   "enabled": true,
   "source_repo": "qwerttvv/Beijing-IPTV",
-  "stars": 2329,
+  "stars": 2330,
   "pushed": "2026-11-21",
   "entries": 166
  },
@@ -40,8 +40,8 @@
   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8",
   "enabled": true,
   "source_repo": "hujingguang/ChinaIPTV",
-  "stars": 2181,
-  "pushed": "2026-12-10",
+  "stars": 2182,
+  "pushed": "2026-12-11",
   "entries": 60
  },
  {
@@ -50,8 +50,8 @@
   "enabled": true,
   "source_repo": "kimwang1978/collect-txt",
   "stars": 1991,
-  "pushed": "2026-12-09",
-  "entries": 23237
+  "pushed": "2026-12-10",
+  "entries": 23246
  },
  {
   "name": "gh-iptv-sources-cn_allm3u8",
@@ -59,15 +59,15 @@
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
   "stars": 1145,
-  "pushed": "2026-12-09",
-  "entries": 440
+  "pushed": "2026-12-10",
+  "entries": 608
  },
  {
   "name": "gh-bj-unicom-iptv-bjunicomiptvm3u",
   "url": "https://raw.githubusercontent.com/wuwentao/bj-unicom-iptv/main/bj-unicom-iptv.m3u",
   "enabled": true,
   "source_repo": "wuwentao/bj-unicom-iptv",
-  "stars": 724,
+  "stars": 725,
   "pushed": "2026-12-08",
   "entries": 173
  }
