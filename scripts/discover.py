@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import fetch, UA, OPENER  # noqa: E402
+from common import fetch, UA, OPENER, load_blocklist, is_blocked  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -108,12 +108,13 @@ def main():
     repos.sort(key=lambda r: -r["stars"])
 
     verified, seen_url = [], set()
+    blocked = load_blocklist()
     for repo in repos:
         if len(verified) >= 8:
             break
         cands = find_playlists(repo)
         for c in cands:
-            if c["url"] in seen_url:
+            if c["url"] in seen_url or is_blocked(c["url"], blocked):
                 continue
             seen_url.add(c["url"])
             if len(seen_url) > MAX_CANDIDATES:

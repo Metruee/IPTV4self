@@ -8,9 +8,15 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import re  # noqa: E402
-from common import fetch, parse_m3u, probe, norm_group, norm_name  # noqa: E402
+from common import (fetch, parse_m3u, probe, norm_group, canon_channel,  # noqa: E402
+                    quality_tier, load_blocklist, is_blocked, GROUP_ORDER)
 
-JUNK = re.compile(r"更新时间|公告|测试|请勿|备用|防失联|广告|加群|QQ|Telegram|订阅|说明|空频道|无效", re.I)
+JUNK = re.compile(
+    r"更新时间|公告|测试|请勿|备用|防失联|广告|加群|QQ|Telegram|订阅|说明|空频道|无效"
+    r"|支持作者|打赏|赞助|^▶|精选\d+首"
+    r"|^\d{8}[\s\d:：.\-]*$|^\d{1,2}[:：]\d{2}$|台标", re.I)
+# 畸形上游行会把属性尾巴当频道名，这类必须丢掉
+BAD_NAME = re.compile(r"tvg-name=|group-title=|tvg-logo=|tvg-id=|https?://|Mozilla/|like Gecko", re.I)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -18,12 +24,14 @@ OUT = os.path.join(ROOT, "output")
 
 WORKERS = int(os.environ.get("PROBE_WORKERS", "48"))
 TIMEOUT = float(os.environ.get("PROBE_TIMEOUT", "8"))
-MAX_PER_NAME = int(os.environ.get("MAX_PER_NAME", "3"))
+MAX_PER_NAME = int(os.environ.get("MAX_PER_NAME", "1"))
 MAX_PER_UPSTREAM = int(os.environ.get("MAX_PER_UPSTREAM", "2500"))
 MAX_TOTAL = int(os.environ.get("MAX_TOTAL", "9000"))
+NAME_MAXLEN = 32
 
 
 def load_upstreams():
+    blocked = load_blocklist()
     items, seen = [], set()
     for name in ("upstreams.json", "discovered.json"):
         p = os.path.join(ROOT, "config" if name == "upstreams.json" else "output", name)
@@ -33,11 +41,34 @@ def load_upstreams():
             if not e.get("enabled", True):
                 continue
             u = e["url"]
-            if u in seen:
+            if u in seen or is_blocked(u, blocked):
                 continue
             seen.add(u)
             items.append(e)
     return items
+
+
+def usable(name):
+    """频道名是否像个正常台名。"""
+    n = (name or "").strip()
+    if len(n) < 2 or len(n) > 80:
+        return False
+    return not (JUNK.search(n) or BAD_NAME.search(n))
+
+
+def group_rank(g):
+    return GROUP_ORDER.index(g) if g in GROUP_ORDER else len(GROUP_ORDER)
+
+
+def cctv_num(name):
+    m = re.match(r"^CCTV(\d+)", name or "")
+    return int(m.group(1)) if m else 99
+
+
+def pick_key(c):
+    """同一频道多条线路的排序：清晰度 > 协议 > 时延。"""
+    kind = {"m3u8": 0, "ts": 1, "media": 2, "binary": 3}.get(c.get("kind"), 4)
+    return (-c.get("quality", 0), kind, c.get("latency", 99999))
 
 
 def main():
@@ -98,29 +129,36 @@ def main():
     print("存活 %d / %d（%.1f%%）" % (len(results), len(uniq),
                                  100.0 * len(results) / max(1, len(uniq))), flush=True)
 
-    # 失败原因分布（诊断用）
-    from collections import Counter
-    errs = Counter()
-    for c in uniq:
-        pass
-
-    # 同名多线路：保留最快的 N 条
-    by_name = {}
+    # 归一去重：同一频道只留一条 —— 清晰度最高，同清晰度取时延最低
+    by_key = {}
+    junk_n = 0
     for c in results:
-        c["group"] = norm_group(c.get("group"), c.get("name"))
-        key = norm_name(c.get("name"))
-        by_name.setdefault(key, []).append(c)
+        if not usable(c.get("name")):
+            junk_n += 1
+            continue
+        c["quality"] = quality_tier(c.get("name"), c["url"])
+        key, disp = canon_channel(c["name"])
+        c["key"] = key
+        c["name"] = disp
+        c["group"] = norm_group(c.get("group"), disp)
+        by_key.setdefault(key, []).append(c)
 
     final = []
-    for key, lst in by_name.items():
-        lst.sort(key=lambda x: x.get("latency", 99999))
-        final.extend(lst[:MAX_PER_NAME])
+    for key, lst in by_key.items():
+        # 组别取候选里最靠前的那个：CCTV9 同时出现在央视/国际时归央视
+        grp = min(lst, key=lambda x: group_rank(x["group"]))["group"]
+        lst.sort(key=pick_key)
+        for c in lst[:MAX_PER_NAME]:
+            final.append(dict(c, group=grp))
+    print("归一去重：%d 个流 → %d 个频道（同名多线路砍掉 %d 条，脏名 %d 条）"
+          % (len(results), len(final), len(results) - junk_n - len(final), junk_n), flush=True)
 
-    # 排序：分组优先，其次时延
-    order = ["央视", "卫视", "地方", "港澳台", "体育", "电影", "少儿", "纪录", "国际", "其他"]
+    # 排序：分组固定顺序 → 央视按台号 → 其余按台名 → 时延
     def gkey(c):
         g = c["group"]
-        return (order.index(g) if g in order else len(order), c.get("latency", 99999))
+        if g == "央视":
+            return (group_rank(g), cctv_num(c["name"]), c["name"], c.get("latency", 99999))
+        return (group_rank(g), 0, c["name"], c.get("latency", 99999))
     final.sort(key=gkey)
 
     os.makedirs(OUT, exist_ok=True)
@@ -129,8 +167,10 @@ def main():
         lines = ["#EXTM3U"]
         for c in items:
             name = c.get("name", "").strip()
-            if not name or len(name) < 2 or JUNK.search(name):
+            if not usable(name):
                 continue
+            if len(name) > NAME_MAXLEN:
+                name = (re.split(r"[（(]", name)[0].strip() or name)[:NAME_MAXLEN].strip()
             logo = c.get("logo", "")
             attrs = 'tvg-name="%s"' % name.replace('"', "")
             if logo:
@@ -139,7 +179,7 @@ def main():
             lines.append("#EXTINF:-1 %s,%s" % (attrs, name))
             lines.append(c["url"])
         open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
-        return len(lines) // 2 - 1
+        return (len(lines) - 1) // 2
 
     n_all = _emit(final, os.path.join(OUT, "iptv.m3u"))
     cn = [c for c in final if c["group"] not in ("国际",)]
@@ -164,12 +204,14 @@ def main():
         "alive_rate": round(100.0 * len(results) / max(1, len(uniq)), 1),
         "output_channels": len(final),
         "output_cn": len(cn),
+        "dedup": {"alive_streams": len(results) - junk_n, "channels": len(final),
+                  "dropped_lines": len(results) - junk_n - len(final), "junk_names": junk_n},
         "groups": dict(sorted(groups.items(), key=lambda kv: -kv[1])),
         "by_source": dict(sorted(by_src.items(), key=lambda kv: -kv[1])),
         "per_upstream": src_stats,
         "channels": [{"name": c.get("name"), "url": c["url"], "group": c["group"],
-                      "latency": c.get("latency"), "kind": c.get("kind"),
-                      "source": c["source"]} for c in final],
+                      "quality": c.get("quality"), "latency": c.get("latency"),
+                      "kind": c.get("kind"), "source": c["source"]} for c in final],
     }
     json.dump(report, open(os.path.join(OUT, "report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

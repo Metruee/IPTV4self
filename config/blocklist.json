@@ -1,0 +1,10 @@
+{
+  "_comment": "已知零产出的上游，按 URL 片段屏蔽；build.py 抓取和 discover.py 自动发现都会跳过。想恢复某条就把它从这里删掉。",
+  "urls": [
+    "fanmingming/live/main/tv/m3u/index.m3u",
+    "fanmingming/live/main/tv/m3u/itv.m3u",
+    "ssili126/tv/main/itvlist.m3u",
+    "qwerttvv/Beijing-IPTV/master/IPTV-Mobile-Multicast.m3u",
+    "wuwentao/bj-unicom-iptv/main/bj-unicom-iptv.m3u"
+  ]
+}
