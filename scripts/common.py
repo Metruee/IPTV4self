@@ -130,7 +130,7 @@ GROUP_RULES = [
 
 EMOJI_RE = re.compile(
     "[" "🌀-🫿" "☀-➿" "🀀-🋿"
-    "☀-➿" "️" "⬀-⯿" "]+")
+    "☀-➿" "️" "⬀-⯿" "\u24b6-\u24e9" "]+")
 
 
 def _clean(g):
@@ -190,10 +190,10 @@ def canon_channel(name):
     key = _QUAL_TAIL_RE.sub("", flat).lstrip("+")
     disp = _QUAL_TAIL_RE.sub("", s).strip(" -_·,")
     # CCTV 后面跟中文台名（CCTV怀旧剧场 / 怀旧剧场）→ 去掉前缀，避免同一个台算两个
-    m2 = re.match(r"^CCTV[\s\-_·:]{0,2}([\u4e00-\u9fff].*)$", key)
+    m2 = re.match(r"^(?:CCTV|央视)[\s\-_·:]{0,2}([\u4e00-\u9fff].*)$", key)
     if m2:
         key = m2.group(1)
-    m3 = re.match(r"^CCTV[\s\-_·:]{0,2}([\u4e00-\u9fff].*)$", disp)
+    m3 = re.match(r"^(?:CCTV|央视)[\s\-_·:]{0,2}([\u4e00-\u9fff].*)$", disp)
     if m3:
         disp = m3.group(1)
     return (key or disp), (disp or key)
