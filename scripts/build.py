@@ -9,11 +9,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import re  # noqa: E402
 from common import (fetch, parse_m3u, probe, norm_group, canon_channel,  # noqa: E402
-                    quality_tier, load_blocklist, is_blocked, GROUP_ORDER)
+                    quality_tier, load_blocklist, is_blocked, refine_group,
+                    group_rank)
 
 JUNK = re.compile(
     r"更新时间|公告|测试|请勿|备用|防失联|广告|加群|QQ|Telegram|订阅|说明|空频道|无效"
-    r"|支持作者|打赏|赞助|^▶|精选\d+首"
+    r"|支持作者|打赏|赞助|^▶|精选\d+首|^解说_|\d{4}年春晚"
     r"|^\d{8}[\s\d:：.\-]*$|^\d{1,2}[:：]\d{2}$|台标", re.I)
 # 畸形上游行会把属性尾巴当频道名，这类必须丢掉
 BAD_NAME = re.compile(r"tvg-name=|group-title=|tvg-logo=|tvg-id=|https?://|Mozilla/|like Gecko", re.I)
@@ -54,10 +55,6 @@ def usable(name):
     if len(n) < 2 or len(n) > 80:
         return False
     return not (JUNK.search(n) or BAD_NAME.search(n))
-
-
-def group_rank(g):
-    return GROUP_ORDER.index(g) if g in GROUP_ORDER else len(GROUP_ORDER)
 
 
 def cctv_num(name):
@@ -140,7 +137,7 @@ def main():
         key, disp = canon_channel(c["name"])
         c["key"] = key
         c["name"] = disp
-        c["group"] = norm_group(c.get("group"), disp)
+        c["group"] = refine_group(norm_group(c.get("group"), disp), disp)
         by_key.setdefault(key, []).append(c)
 
     final = []
@@ -182,7 +179,7 @@ def main():
         return (len(lines) - 1) // 2
 
     n_all = _emit(final, os.path.join(OUT, "iptv.m3u"))
-    cn = [c for c in final if c["group"] not in ("国际",)]
+    cn = [c for c in final if c["group"].partition("·")[0] != "国际"]
     n_cn = _emit(cn, os.path.join(OUT, "cn.m3u"))
     print("全量 %d 个频道 / 中文精简 %d 个" % (n_all, n_cn), flush=True)
 
