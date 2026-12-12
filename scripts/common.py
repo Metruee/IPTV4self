@@ -189,12 +189,17 @@ def canon_channel(name):
 
     key = _QUAL_TAIL_RE.sub("", flat).lstrip("+")
     disp = _QUAL_TAIL_RE.sub("", s).strip(" -_·,")
-    # CCTV 后面跟中文台名（CCTV怀旧剧场 / 怀旧剧场）→ 去掉前缀，避免同一个台算两个
-    m2 = re.match(r"^(?:CCTV|央视)[\s\-_·:]{0,2}([\u4e00-\u9fff].*)$", key)
-    if m2:
+    # 前缀后面跟中文台名（CCTV怀旧剧场 / 央视台球 / 怀旧剧场）→ 循环剥前缀，避免同一个台算两个
+    pre = r"^(?:CCTV|央视)[\s\-_·:]{0,2}([\u4e00-\u9fff].*)$"
+    for _ in range(3):
+        m2 = re.match(pre, key)
+        if not m2:
+            break
         key = m2.group(1)
-    m3 = re.match(r"^(?:CCTV|央视)[\s\-_·:]{0,2}([\u4e00-\u9fff].*)$", disp)
-    if m3:
+    for _ in range(3):
+        m3 = re.match(pre, disp)
+        if not m3:
+            break
         disp = m3.group(1)
     return (key or disp), (disp or key)
 
