@@ -81,6 +81,7 @@ https://raw.githubusercontent.com/Metruee/IPTV4self/main/output/iptv.m3u
 ```
 config/upstreams.json     人工精选上游
 config/blocklist.json     已知零产出的上游（按 URL 片段屏蔽，抓取和自动发现都跳过）
+config/direct.json        单台直链（不走 m3u，直接探测；group 指定分组）
 scripts/common.py         抓取 / 解析 / 探测 / 台名归一 / 清晰度分级
 scripts/discover.py       自动发现上游
 scripts/build.py          合并、探测、归一去重、分组生成
@@ -91,6 +92,8 @@ output/                   产物（由 Actions 自动提交）
 ## 增删上游
 
 - 想**长期加一个源**：写进 `config/upstreams.json`，`enabled: true`。
+- 想**加单个台**：写进 `config/direct.json`，`{"name": "长春综合", "url": "...", "group": "地方·吉林"}`。
+  单台直链不走 m3u 解析，直接和其它流一起排队探测；`group` 只是分组提示，台名认不出来时靠它兜底。
 - 想**停掉一个源**：把它的 URL 片段加进 `config/blocklist.json` 的 `urls`。抓取和自动发现都会跳过，自动发现也不会把它加回来。
   想恢复就删掉那一行——上游配置本身不用改。
 

@@ -1,0 +1,27 @@
+[
+  {"_comment": "单台直链：不走 m3u 解析，直接进探测/去重/分组。group 是分组提示（'地方·吉林' / '卫视' / '国际'）。这些地址来自各台官方 CDN，长期有效，不需要任何解析服务。",
+   "enabled": false},
+
+  {"name": "长春综合", "url": "https://stream2.jlntv.cn/jlcc/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "吉林新闻综合", "url": "https://stream2.jlntv.cn/jilin1/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "四平新闻综合", "url": "https://stream2.jlntv.cn/sptv/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "辽源新闻综合", "url": "https://stream2.jlntv.cn/liaoyuan1/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "通化新闻综合", "url": "https://live-master.jlntv.cn/thhd/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "白山新闻综合", "url": "https://stream2.jlntv.cn/baishan1/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "白城新闻综合", "url": "https://stream2.jlntv.cn/baicheng1/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "松原新闻综合", "url": "https://stream2.jlntv.cn/sytv/sd/live.m3u8", "group": "地方·吉林"},
+  {"name": "延边卫视", "url": "https://stream2.jlntv.cn/jlyb/sd/live.m3u8", "group": "卫视"},
+
+  {"name": "福州综合", "url": "http://live.zohi.tv/video/s10001-fztv-1/index.m3u8", "group": "地方·福建"},
+  {"name": "福州生活", "url": "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8", "group": "地方·福建"},
+  {"name": "福州少儿", "url": "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8", "group": "地方·福建"},
+  {"name": "晋江电视台", "url": "https://live.ijjnews.com/jjtv/sd/live.m3u8", "group": "地方·福建"},
+  {"name": "石狮新闻综合", "url": "https://live-new.chinashishi.net/SSTV/sd/live.m3u8", "group": "地方·福建"},
+
+  {"name": "梅州客家生活", "url": "https://livepull.hellohakka.cn/live/ch_kejiashenghuo.m3u8", "group": "地方·广东"},
+
+  {"name": "内蒙古卫视", "url": "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8", "group": "卫视"},
+
+  {"name": "France 24 English", "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8", "group": "国际"},
+  {"name": "France 24 Français", "url": "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8", "group": "国际"}
+]

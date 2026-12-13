@@ -31,6 +31,24 @@ MAX_TOTAL = int(os.environ.get("MAX_TOTAL", "9000"))
 NAME_MAXLEN = 32
 
 
+def load_direct():
+    """config/direct.json：单台直链，不走 m3u 解析，直接进探测流程。"""
+    p = os.path.join(ROOT, "config", "direct.json")
+    if not os.path.exists(p):
+        return []
+    out = []
+    for e in json.load(open(p, encoding="utf-8")):
+        if not e.get("enabled", True):
+            continue
+        u = (e.get("url") or "").strip()
+        n = (e.get("name") or "").strip()
+        if not u.startswith("http") or not n:
+            continue
+        out.append({"name": n, "url": u, "logo": e.get("logo", ""),
+                    "group": "", "_group": e.get("group", "")})
+    return out
+
+
 def load_upstreams():
     blocked = load_blocklist()
     items, seen = [], set()
@@ -75,6 +93,14 @@ def main():
 
     raw = []          # (source, ch)
     src_stats = {}
+
+    # 单台直连放最前面：MAX_TOTAL 截断时，人工精选的不会被挤掉
+    direct = load_direct()
+    for d in direct:
+        raw.append(("direct", d))
+    if direct:
+        src_stats["direct"] = len(direct)
+        print("直连单台 %d 个" % len(direct), flush=True)
 
     def _pull(e):
         try:
@@ -137,7 +163,8 @@ def main():
         key, disp = canon_channel(c["name"])
         c["key"] = key
         c["name"] = disp
-        raw_group = refine_group(norm_group(c.get("group"), disp), disp)
+        hint = c.get("_group") or ""
+        raw_group = hint if hint else refine_group(norm_group(c.get("group"), disp), disp)
         c["section"], c["group"] = group_parts(raw_group)
         by_key.setdefault(key, []).append(c)
 
