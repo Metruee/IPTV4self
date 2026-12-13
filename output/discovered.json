@@ -58,7 +58,7 @@
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1152,
+  "stars": 1153,
   "pushed": "2026-12-12",
   "entries": 501
  },
@@ -67,7 +67,7 @@
   "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
   "enabled": true,
   "source_repo": "CCSH/IPTV",
-  "stars": 608,
+  "stars": 609,
   "pushed": "2026-12-12",
   "entries": 4830
  }
