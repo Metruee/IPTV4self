@@ -45,7 +45,8 @@ def load_direct():
         if not u.startswith("http") or not n:
             continue
         out.append({"name": n, "url": u, "logo": e.get("logo", ""),
-                    "group": "", "_group": e.get("group", "")})
+                    "group": "", "_group": e.get("group", ""),
+                    "trusted": e.get("trusted", True)})
     return out
 
 
@@ -134,6 +135,7 @@ def main():
 
     # 并发探测
     results = []
+    unverified = []
     done = 0
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         futs = {pool.submit(probe, c["url"], TIMEOUT): c for c in uniq}
@@ -149,6 +151,15 @@ def main():
             if r["ok"]:
                 c.update(r)
                 results.append(c)
+            elif c.get("trusted"):
+                # 人工验过的单台直链：GitHub 机房（美国）连不上不代表你连不上，
+                # 保留在列表里，标 latency=9999 / kind=unverified，排在组内最后
+                c.update({"latency": 9999, "kind": "unverified", "err": r.get("err", "")})
+                results.append(c)
+                unverified.append(c)
+    if unverified:
+        print("其中 %d 条是人工验过但本轮探测失败的直链（保留）：%s"
+              % (len(unverified), "、".join(x["name"] for x in unverified[:6])), flush=True)
     print("存活 %d / %d（%.1f%%）" % (len(results), len(uniq),
                                  100.0 * len(results) / max(1, len(uniq))), flush=True)
 
@@ -229,6 +240,8 @@ def main():
         "alive_rate": round(100.0 * len(results) / max(1, len(uniq)), 1),
         "output_channels": len(final),
         "output_cn": len(cn),
+        "unverified": [{"name": c["name"], "url": c["url"], "source": c["source"],
+                        "err": c.get("err", "")} for c in unverified],
         "dedup": {"alive_streams": len(results) - junk_n, "channels": len(final),
                   "dropped_lines": len(results) - junk_n - len(final), "junk_names": junk_n},
         "groups": dict(sorted(groups.items(), key=lambda kv: -kv[1])),

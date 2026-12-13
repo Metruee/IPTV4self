@@ -127,5 +127,53 @@
   "name": "CNA",
   "url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8",
   "group": "国际"
+ },
+ {
+  "name": "洛阳新闻综合",
+  "url": "https://live.lytv.com.cn/live/LYTV1.m3u8",
+  "group": "地方·河南",
+  "trusted": true
+ },
+ {
+  "name": "洛阳科教",
+  "url": "https://live.lytv.com.cn/live/LYTV2.m3u8",
+  "group": "地方·河南",
+  "trusted": true
+ },
+ {
+  "name": "洛阳文旅",
+  "url": "https://live.lytv.com.cn/live/LYTV3.m3u8",
+  "group": "地方·河南",
+  "trusted": true
+ },
+ {
+  "name": "湖南卫视4K",
+  "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+  "group": "卫视",
+  "trusted": true
+ },
+ {
+  "name": "苏州新闻综合",
+  "url": "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8",
+  "group": "地方·江苏",
+  "trusted": true
+ },
+ {
+  "name": "苏州社会经济",
+  "url": "https://live-auth.51kandianshi.com/szgd/csztv2.m3u8",
+  "group": "地方·江苏",
+  "trusted": true
+ },
+ {
+  "name": "苏州文化生活",
+  "url": "https://live-auth.51kandianshi.com/szgd/csztv3.m3u8",
+  "group": "地方·江苏",
+  "trusted": true
+ },
+ {
+  "name": "苏州生活资讯",
+  "url": "https://live-auth.51kandianshi.com/szgd/csztv5.m3u8",
+  "group": "地方·江苏",
+  "trusted": true
  }
 ]
