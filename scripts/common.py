@@ -220,28 +220,36 @@ def hkmotw_of(name):
 
 
 def refine_group(group, name):
-    """把"地方""港澳台"拆成子组：地方·<省> / 港澳台·<地区>。"""
+    """把"地方""港澳台"拆成子组：地方·<省> / 港澳台·<地区>（幂等）。"""
+    if "·" in (group or ""):
+        return group
     if group in ("地方", "港澳台"):
         h = hkmotw_of(name)
         if h:
             return "港澳台·" + h
         if group == "港澳台":
-            return "港澳台·其他"
-        return "地方·" + (place_of(name) or "其他")
+            return "港澳台·港澳台其他"
+        return "地方·" + (place_of(name) or "地方其他")
     return group
 
 
-SUB_ORDER = {"地方": PROVINCES + ["其他"], "港澳台": ["香港", "澳门", "台湾", "其他"]}
+SUB_ORDER = {"地方": PROVINCES + ["地方其他"],
+             "港澳台": ["香港", "澳门", "台湾", "港澳台其他"]}
+
+
+def group_parts(g):
+    """'地方·浙江' → ('地方', '浙江')；大组名自身 → ('央视', '央视')。"""
+    sec, _, sub = (g or "").partition("·")
+    sec = sec or "其他"
+    return sec, (sub or sec)
 
 
 def group_rank(g):
-    """分组的排序权重：(大组序号, 子组序号)。"""
-    base, _, sub = (g or "").partition("·")
-    if base not in GROUP_ORDER:
-        base, sub = "其他", ""
-    i = GROUP_ORDER.index(base)
-    order = SUB_ORDER.get(base)
-    j = order.index(sub) if order and sub in order else (0 if not sub else len(order))
+    """分组的排序权重：(大组序号, 子组序号)。子组名不带大组前缀，排序靠这里。"""
+    base, sub = group_parts(g)
+    i = GROUP_ORDER.index(base) if base in GROUP_ORDER else GROUP_ORDER.index("其他")
+    order = SUB_ORDER.get(base, [])
+    j = order.index(sub) if sub in order else (0 if sub == base else len(order))
     return (i, j)
 
 GROUP_RULES = [

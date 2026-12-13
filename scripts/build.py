@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import re  # noqa: E402
 from common import (fetch, parse_m3u, probe, norm_group, canon_channel,  # noqa: E402
                     quality_tier, load_blocklist, is_blocked, refine_group,
-                    group_rank)
+                    group_rank, group_parts)
 
 JUNK = re.compile(
     r"更新时间|公告|测试|请勿|备用|防失联|广告|加群|QQ|Telegram|订阅|说明|空频道|无效"
@@ -137,23 +137,24 @@ def main():
         key, disp = canon_channel(c["name"])
         c["key"] = key
         c["name"] = disp
-        c["group"] = refine_group(norm_group(c.get("group"), disp), disp)
+        raw_group = refine_group(norm_group(c.get("group"), disp), disp)
+        c["section"], c["group"] = group_parts(raw_group)
         by_key.setdefault(key, []).append(c)
 
     final = []
     for key, lst in by_key.items():
         # 组别取候选里最靠前的那个：CCTV9 同时出现在央视/国际时归央视
-        grp = min(lst, key=lambda x: group_rank(x["group"]))["group"]
+        grp = min(lst, key=lambda x: group_rank(x["section"] + "·" + x["group"]))
         lst.sort(key=pick_key)
         for c in lst[:MAX_PER_NAME]:
-            final.append(dict(c, group=grp))
+            final.append(dict(c, group=grp["group"], section=grp["section"]))
     print("归一去重：%d 个流 → %d 个频道（同名多线路砍掉 %d 条，脏名 %d 条）"
           % (len(results), len(final), len(results) - junk_n - len(final), junk_n), flush=True)
 
     # 排序：分组固定顺序 → 央视按台号 → 其余按台名 → 时延
     def gkey(c):
-        g = c["group"]
-        if g == "央视":
+        g = c["section"] + "·" + c["group"]
+        if c["section"] == "央视":
             return (group_rank(g), cctv_num(c["name"]), c["name"], c.get("latency", 99999))
         return (group_rank(g), 0, c["name"], c.get("latency", 99999))
     final.sort(key=gkey)
@@ -179,7 +180,7 @@ def main():
         return (len(lines) - 1) // 2
 
     n_all = _emit(final, os.path.join(OUT, "iptv.m3u"))
-    cn = [c for c in final if c["group"].partition("·")[0] != "国际"]
+    cn = [c for c in final if c["section"] != "国际"]
     n_cn = _emit(cn, os.path.join(OUT, "cn.m3u"))
     print("全量 %d 个频道 / 中文精简 %d 个" % (n_all, n_cn), flush=True)
 
@@ -207,6 +208,7 @@ def main():
         "by_source": dict(sorted(by_src.items(), key=lambda kv: -kv[1])),
         "per_upstream": src_stats,
         "channels": [{"name": c.get("name"), "url": c["url"], "group": c["group"],
+                      "section": c["section"],
                       "quality": c.get("quality"), "latency": c.get("latency"),
                       "kind": c.get("kind"), "source": c["source"]} for c in final],
     }
