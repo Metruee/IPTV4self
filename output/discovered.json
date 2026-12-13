@@ -13,7 +13,7 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 11305,
+  "stars": 11306,
   "pushed": "2026-12-12",
   "entries": 343
  },
@@ -58,7 +58,7 @@
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1153,
+  "stars": 1154,
   "pushed": "2026-12-12",
   "entries": 501
  },
@@ -68,7 +68,7 @@
   "enabled": true,
   "source_repo": "CCSH/IPTV",
   "stars": 609,
-  "pushed": "2026-12-12",
+  "pushed": "2026-12-13",
   "entries": 4830
  }
 ]
