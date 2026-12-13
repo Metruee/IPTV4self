@@ -94,6 +94,9 @@ output/                   产物（由 Actions 自动提交）
 - 想**长期加一个源**：写进 `config/upstreams.json`，`enabled: true`。
 - 想**加单个台**：写进 `config/direct.json`，`{"name": "长春综合", "url": "...", "group": "地方·吉林"}`。
   单台直链不走 m3u 解析，直接和其它流一起排队探测；`group` 只是分组提示，台名认不出来时靠它兜底。
+  条目默认 `trusted: true`：**本轮探测失败也保留在列表里**（`latency=9999`、`kind=unverified`、组内排最后）。
+  原因是定时任务跑在 GitHub 美国机房，河南、苏州这类只对大陆开放的 CDN 在那边会 timeout，
+  但国内能播；失败的条目会列在 `report.json` 的 `unverified` 里，方便定期清理。
 - 想**停掉一个源**：把它的 URL 片段加进 `config/blocklist.json` 的 `urls`。抓取和自动发现都会跳过，自动发现也不会把它加回来。
   想恢复就删掉那一行——上游配置本身不用改。
 
