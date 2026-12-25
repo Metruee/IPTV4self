@@ -4,8 +4,8 @@
   "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
   "enabled": true,
   "source_repo": "Free-TV/IPTV",
-  "stars": 22824,
-  "pushed": "2026-12-23",
+  "stars": 22835,
+  "pushed": "2026-12-24",
   "entries": 2202
  },
  {
@@ -13,16 +13,16 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 11618,
-  "pushed": "2026-12-23",
-  "entries": 302
+  "stars": 11650,
+  "pushed": "2026-12-24",
+  "entries": 318
  },
  {
   "name": "gh-iptv-IPTVoverseasm3u",
   "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
   "enabled": true,
   "source_repo": "akiralereal/iptv",
-  "stars": 3556,
+  "stars": 3568,
   "pushed": "2026-12-23",
   "entries": 41
  },
@@ -31,7 +31,7 @@
   "url": "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Mobile-Scan-A.m3u",
   "enabled": true,
   "source_repo": "qwerttvv/Beijing-IPTV",
-  "stars": 2337,
+  "stars": 2338,
   "pushed": "2026-12-11",
   "entries": 168
  },
@@ -40,7 +40,7 @@
   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8",
   "enabled": true,
   "source_repo": "hujingguang/ChinaIPTV",
-  "stars": 2206,
+  "stars": 2207,
   "pushed": "2026-12-24",
   "entries": 60
  },
@@ -50,15 +50,15 @@
   "enabled": true,
   "source_repo": "kimwang1978/collect-txt",
   "stars": 1999,
-  "pushed": "2026-12-23",
-  "entries": 22681
+  "pushed": "2026-12-24",
+  "entries": 22644
  },
  {
   "name": "gh-iptv-sources-cn_allm3u8",
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1213,
+  "stars": 1220,
   "pushed": "2026-12-23",
   "entries": 382
  },
@@ -67,8 +67,8 @@
   "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
   "enabled": true,
   "source_repo": "CCSH/IPTV",
-  "stars": 637,
-  "pushed": "2026-12-23",
-  "entries": 5236
+  "stars": 641,
+  "pushed": "2026-12-24",
+  "entries": 4800
  }
 ]
