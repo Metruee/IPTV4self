@@ -1,11 +1,20 @@
 [
  {
+  "name": "gh-tvlist-awesome-m3u-m3u8-CCTVm3u",
+  "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/CCTV.m3u",
+  "enabled": true,
+  "source_repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "stars": 30713,
+  "pushed": "2026-12-26",
+  "entries": 413
+ },
+ {
   "name": "gh-iptv-playlistm3u8",
   "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
   "enabled": true,
   "source_repo": "Free-TV/IPTV",
-  "stars": 22848,
-  "pushed": "2026-12-25",
+  "stars": 22865,
+  "pushed": "2026-12-26",
   "entries": 2202
  },
  {
@@ -13,17 +22,17 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 11667,
-  "pushed": "2026-12-25",
-  "entries": 309
+  "stars": 11682,
+  "pushed": "2026-12-26",
+  "entries": 304
  },
  {
   "name": "gh-iptv-IPTVoverseasm3u",
   "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
   "enabled": true,
   "source_repo": "akiralereal/iptv",
-  "stars": 3587,
-  "pushed": "2026-12-25",
+  "stars": 3609,
+  "pushed": "2026-12-26",
   "entries": 41
  },
  {
@@ -40,8 +49,8 @@
   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8",
   "enabled": true,
   "source_repo": "hujingguang/ChinaIPTV",
-  "stars": 2208,
-  "pushed": "2026-12-25",
+  "stars": 2209,
+  "pushed": "2026-12-26",
   "entries": 60
  },
  {
@@ -50,25 +59,16 @@
   "enabled": true,
   "source_repo": "kimwang1978/collect-txt",
   "stars": 1998,
-  "pushed": "2026-12-25",
-  "entries": 22349
+  "pushed": "2026-12-26",
+  "entries": 21925
  },
  {
   "name": "gh-iptv-sources-cn_allm3u8",
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1224,
-  "pushed": "2026-12-25",
-  "entries": 411
- },
- {
-  "name": "gh-iptv-livem3u",
-  "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
-  "enabled": true,
-  "source_repo": "CCSH/IPTV",
-  "stars": 643,
-  "pushed": "2026-12-25",
-  "entries": 4952
+  "stars": 1228,
+  "pushed": "2026-12-26",
+  "entries": 371
  }
 ]
