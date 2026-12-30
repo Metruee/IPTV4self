@@ -4,7 +4,7 @@
   "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/CCTV.m3u",
   "enabled": true,
   "source_repo": "imDazui/Tvlist-awesome-m3u-m3u8",
-  "stars": 30740,
+  "stars": 30746,
   "pushed": "2026-12-26",
   "entries": 413
  },
@@ -13,8 +13,8 @@
   "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
   "enabled": true,
   "source_repo": "Free-TV/IPTV",
-  "stars": 22914,
-  "pushed": "2026-12-29",
+  "stars": 22940,
+  "pushed": "2026-12-30",
   "entries": 2202
  },
  {
@@ -22,16 +22,16 @@
   "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
   "enabled": true,
   "source_repo": "vbskycn/iptv",
-  "stars": 11717,
-  "pushed": "2026-12-28",
-  "entries": 329
+  "stars": 11726,
+  "pushed": "2026-12-29",
+  "entries": 309
  },
  {
   "name": "gh-iptv-IPTVoverseasm3u",
   "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
   "enabled": true,
   "source_repo": "akiralereal/iptv",
-  "stars": 3631,
+  "stars": 3648,
   "pushed": "2026-12-27",
   "entries": 41
  },
@@ -40,8 +40,8 @@
   "url": "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Mobile-Scan-A.m3u",
   "enabled": true,
   "source_repo": "qwerttvv/Beijing-IPTV",
-  "stars": 2341,
-  "pushed": "2026-12-11",
+  "stars": 2342,
+  "pushed": "2026-12-30",
   "entries": 168
  },
  {
@@ -49,8 +49,8 @@
   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8",
   "enabled": true,
   "source_repo": "hujingguang/ChinaIPTV",
-  "stars": 2210,
-  "pushed": "2026-12-29",
+  "stars": 2214,
+  "pushed": "2026-12-30",
   "entries": 60
  },
  {
@@ -59,16 +59,16 @@
   "enabled": true,
   "source_repo": "kimwang1978/collect-txt",
   "stars": 1999,
-  "pushed": "2026-12-28",
-  "entries": 22038
+  "pushed": "2026-12-29",
+  "entries": 22058
  },
  {
   "name": "gh-iptv-sources-cn_allm3u8",
   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
   "enabled": true,
   "source_repo": "best-fan/iptv-sources",
-  "stars": 1238,
-  "pushed": "2026-12-28",
-  "entries": 440
+  "stars": 1244,
+  "pushed": "2026-12-29",
+  "entries": 378
  }
 ]
